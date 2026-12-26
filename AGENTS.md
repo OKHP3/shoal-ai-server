@@ -7,7 +7,7 @@
 - **Suite:** OverKill Hill P3
 - **Repository type:** Documentation, research, and reference-build project
 - **GitHub:** https://github.com/OKHP3/shoal-ai-server
-- **Notion anchor:** https://app.notion.com/p/378812e0ced48179ac30d1af3d90fbd1
+- **Naming, audience, and content plan:** [`docs/naming-and-content-plan.md`](docs/naming-and-content-plan.md), kept here so this repository does not depend on Notion
 - **License:** MIT
 
 ## Purpose and status
