@@ -28,6 +28,44 @@ The canonical tree now includes the contributor workflow/configuration and nine 
 
 Review these standards quarterly and when changing their parser, renderer, or publishing target. See the update plan's coverage table. The current release monitor covers the 19 executable-tool/release targets described above. Image formats follow the standards and compatibility review path.
 
+## Release review, 2026-12-25
+
+This section supersedes the September "latest stable observed" values below for the technologies it lists. The other rows remain the September snapshot. Versions come from the [hosted release report](https://github.com/OKHP3/shoal-ai-server/actions/runs/51881802395) run on 2026-12-26 UTC for [issue 5](https://github.com/OKHP3/shoal-ai-server/issues/5). They are review baselines, not installed versions, and most were not compatibility tested.
+
+| Technology | Previous baseline | Reviewed baseline |
+|---|---|---|
+| Ollama | 0.40.8 | 0.40.26 |
+| Open WebUI (both install examples) | 0.10.2 | 0.14.3 |
+| Docker Engine | 29.9.2 | 29.10.2 |
+| Tailscale | 1.104.2 | 1.106.7 |
+| WSL | 3.0.3 | 3.0.5 |
+| Python | 3.15.1 | 3.15.3 |
+| Node.js Current | 26.12.1 | 26.15.1 |
+| npm | 12.2.1 | 12.2.3 |
+| pip | 26.2.2 | 26.3.1 |
+| PowerShell | 7.6.7 | 7.7.1 |
+| Git | 2.56.0 | 2.98.0 |
+| GitHub CLI | 2.103.0 | 2.108.0 |
+| OpenClaw | 2026.10.6 | 2026.12.21 |
+| Homebrew | 7.0.10 | 7.0.22 |
+| systemd | 262.1 | 263 |
+| Renovate service | 44.176.4 | 45.54.0 |
+
+Open WebUI 0.14.3 still requires Python 3.11 or 3.12. The image `ghcr.io/open-webui/open-webui:v0.14.3` resolved to `sha256:49abb55aed2a250949a39c37078a997b8ab3df6a4dee1affc3e52f706349d076`.
+
+**Security:** move off 0.10.2. A [third-party summary of the project's advisories](https://openveil.app/blog/open-webui-security-advisories-0-11-0) lists high-severity issues affecting it, fixed in 0.11.0 and 0.11.1, and the [0.14.3 release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.3) report further security fixes. Tailscale users should read its [security bulletins](https://tailscale.com/security-bulletins); those listed for October to December 2026 are fixed by 1.106.3 or earlier.
+
+**Open WebUI acceptance, in a disposable cloud container:**
+
+| Check | Result |
+|---|---|
+| pip 0.10.2 to 0.14.3: two accounts, separate saved chats, restart | PASS |
+| pip 0.10.2 against the upgraded database | FAILS to sign in, as expected after a schema change |
+| pip restore of the pre-upgrade copy, back on 0.10.2 | PASS |
+| Docker 0.10.2 to 0.14.3 with volume backup, recreation, restore, rollback | PASS (admin sign-in and sign-in secret) |
+| Browser sign-in over plain HTTP on a non-loopback address, reload, one chat | PASS |
+| Real Ollama inference, real fish devices, a live reef, RAG, gateway, Tailscale | NOT RUN (model replies came from a stand-in server) |
+
 ## Evidence and coverage
 
 The audit inspected all 421 tracked files, including hidden directories: 22 Python files, 17 JavaScript ES modules, two CommonJS files, and seven nested `package.json` files. Python imports use the standard library. JavaScript uses Node built-ins and local modules. All seven manifests declare private packages at `0.1.0`, with no external dependency declarations or runtime engine pins.
@@ -43,8 +81,8 @@ Every latest-release link below is a primary source checked during this audit. G
 | Technology | In-place repository version | Latest stable observed | Update route |
 |---|---|---|---|
 | Ollama | Unpinned installer in [reef setup](reef-setup.md); installed version unknown | [0.34.2](https://github.com/ollama/ollama/releases/tag/v0.34.2) | Renovate release review; host installer after testing |
-| Open WebUI container | `ghcr.io/open-webui/open-webui:v0.10.2` in reef setup | [0.11.3](https://github.com/open-webui/open-webui/releases/tag/v0.11.3) | Renovate edits the image tag in a PR |
-| Open WebUI Python package | `open-webui==0.10.2` in reef setup | [0.11.3](https://pypi.org/project/open-webui/0.11.3/) | Same Renovate PR group as the image |
+| Open WebUI container | `ghcr.io/open-webui/open-webui:v0.10.2` at the September audit; now 0.14.3 | [0.11.3](https://github.com/open-webui/open-webui/releases/tag/v0.11.3) | Renovate edits the image tag in a PR |
+| Open WebUI Python package | `open-webui==0.10.2` at the September audit; now 0.14.3 | [0.11.3](https://pypi.org/project/open-webui/0.11.3/) | Same Renovate PR group as the image |
 | Docker Desktop | Unpinned; actual Desktop version unknown | [4.91.0](https://docs.docker.com/desktop/release-notes/) | Vendor updater; monthly review |
 | Docker Engine / CLI | Unpinned; workstation CLI `29.6.1`, server not queried | [29.8.1](https://github.com/moby/moby/releases/tag/docker-v29.8.1) | Renovate review; host package manager |
 | Python for Open WebUI | Was unspecified; guide now states 3.11 or 3.12, no patch pin | Language latest: [3.14.7](https://www.python.org/getit/); Open WebUI requires `>=3.11,<3.13.0a1` | Use the latest supported patch on a compatible Python line |
@@ -127,7 +165,7 @@ Installing these tools would add technologies, not update this solution. Do not 
 
 | Claim | Evidence tier | Consequence / next check |
 |---|---|---|
-| Open WebUI examples lag stable | Confirmed by pins and GitHub/PyPI | Assess 0.10.2 to 0.11.3 migration; test both install paths |
+| Open WebUI examples match stable | Confirmed 2026-12-25 | Operators back up, then upgrade their own reef |
 | Contributor code uses Python and JavaScript | Confirmed by file/import/manifest audit | Maintain contributor runtimes; correct project guide |
 | Workstation Python is a release candidate | Confirmed by version command | Use stable contributor Python; not this interpreter for Open WebUI |
 | Renovate successfully runs here | Unknown: config exists; GitHub issue/PR query returned none | Verify App access and first extraction/run |

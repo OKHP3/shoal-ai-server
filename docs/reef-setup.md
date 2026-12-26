@@ -69,9 +69,12 @@ docker run -d \
   --restart always \
   -p 3000:8080 \
   -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
+  -e WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key \
   -v open-webui:/app/backend/data \
-  ghcr.io/open-webui/open-webui:v0.10.2
+  ghcr.io/open-webui/open-webui:v0.14.3
 ```
+
+The `WEBUI_SECRET_KEY_FILE` line keeps the sign-in secret in the data volume, so recreating the container does not replace it.
 
 On Linux hosts (not Docker Desktop), replace `host.docker.internal` with `172.17.0.1` or the host's LAN IP.
 
@@ -80,7 +83,7 @@ On Linux hosts (not Docker Desktop), replace `host.docker.internal` with `172.17
 Use a dedicated Python 3.11 or 3.12 environment. The [current Open WebUI quick start](https://docs.openwebui.com/getting-started/quick-start/) supports these lines; the newest Python release is not necessarily compatible. Check the package's Python requirements again when upgrading.
 
 ```bash
-pip install open-webui==0.10.2
+pip install open-webui==0.14.3
 open-webui serve --host 0.0.0.0 --port 3000
 ```
 
@@ -91,7 +94,16 @@ From any device on the network, open a browser:
 http://[REEF-IP]:3000
 ```
 
-The first person to sign up becomes admin. All subsequent signups default to "pending" until the admin approves them. That is it. Your reef is live.
+The first person to sign up becomes admin. Open WebUI then turns new signups off.
+
+Add everyone else in one of two ways, described in [multi-user setup](multi-user.md):
+
+- Create their accounts under **Settings > Users**.
+- Turn on **New Sign Ups** under **Settings > Authentication**, then approve each "pending" account.
+
+New models are private to the admin. Before anyone else can chat, open **Settings > Models**, edit a model, choose **Access**, and grant it to a group or make it public.
+
+That is it. Your reef is live.
 
 ## Step 6: Concurrency (Optional)
 
@@ -111,6 +123,27 @@ Four concurrent inference slots per loaded model. Each slot uses additional RAM 
 New-NetFirewallRule -DisplayName "Ollama LAN" -Direction Inbound -LocalPort 11434 -Protocol TCP -Action Allow
 New-NetFirewallRule -DisplayName "Open WebUI LAN" -Direction Inbound -LocalPort 3000 -Protocol TCP -Action Allow
 ```
+
+## Upgrading Open WebUI
+
+Back up first. An upgrade converts the database, and an older version cannot sign anyone in against a converted one. Rolling back means restoring the backup and running the old version.
+
+**Docker:**
+
+```bash
+docker stop open-webui
+docker run --rm -v open-webui:/data -v "$PWD":/backup --entrypoint tar \
+  ghcr.io/open-webui/open-webui:v0.14.3 czf /backup/open-webui-backup.tar.gz -C /data .
+docker rm open-webui
+```
+
+Then run the `docker run` command from Step 4. Everyone may need to sign in again.
+
+**Without Docker:**
+
+Stop the server. Before you run `pip install open-webui==0.14.3`, copy the data folder and the `.webui_secret_key` file from the folder where you run `open-webui serve`. Unless you set `DATA_DIR`, the data folder is `open_webui/data` inside the environment's `site-packages`, so do not delete the environment before you copy it.
+
+The backup holds chat history and secrets. Store it encrypted.
 
 ## What's Next
 

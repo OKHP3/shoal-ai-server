@@ -45,7 +45,7 @@ The Renovate configuration is published, but hosted App activation has not been 
 
 1. Publish the reviewed files through the repository's normal branch/PR process and merge to the default branch.
 2. Enable the [Renovate GitHub App](https://github.com/apps/renovate) for `OKHP3/shoal-ai-server`, or verify its existing access. Complete onboarding if offered. Do not add a broad personal access token to this repository.
-3. Inspect the first Renovate run and Dependency Dashboard. It must discover two Open WebUI declarations and all 15 ledger entries. The current 0.10.2 pins should produce a 0.11.3-or-newer stable proposal if that release remains current. The latest-seeded ledger will normally have no immediate changes.
+3. Inspect the first Renovate run and Dependency Dashboard. It must discover two Open WebUI declarations and all 15 ledger entries. Pins and ledger that match current stable releases will normally have no immediate changes.
 4. Confirm each PR changes only expected files, includes release links, contains no prerelease/nightly/dev tags, and does not merge itself. Reject a PR if one Open WebUI artifact has not yet reached the matching version.
 5. Confirm a real scheduled run the following Monday. If none appears, inspect App access, onboarding, schedule, permissions, and extraction errors before treating monitoring as active. Absence of a PR does not prove everything is current.
 
@@ -65,7 +65,7 @@ The owner/operator performs App activation and acceptance. These instructions ar
 
 For Open WebUI's Python path, follow its package metadata. At this snapshot it supports 3.11 or 3.12, although Python 3.14.7 is language latest. For contributor helpers, prefer stable Python and Node LTS, run the affected skill's existing tests, and preserve imported skill provenance.
 
-The first backlog is to assess Open WebUI 0.10.2 to 0.11.3, establish stable contributor Python, and assess Node 24.21.0 LTS before npm 12.0.2. This plan does not upgrade the workstation or a remote host automatically.
+Open WebUI was assessed from 0.10.2 to 0.14.3 on 2026-12-25; see the inventory. The remaining backlog is to establish stable contributor Python, and assess Node 24.21.0 LTS before npm 12.0.2. This plan does not upgrade the workstation or a remote host automatically.
 
 ## Coverage outside Renovate
 

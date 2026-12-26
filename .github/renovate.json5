@@ -3,7 +3,7 @@
   "extends": ["config:recommended"],
   "timezone": "America/Chicago",
   "schedule": ["before 6am on monday"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {"enabled": true},
   "ignoreUnstable": true,
   "automerge": false,
   "prConcurrentLimit": 3,
