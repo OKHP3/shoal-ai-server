@@ -1,6 +1,6 @@
 # Multi-User Setup: Accounts, Roles, and Kid-Safe Models
 
-Open WebUI handles user management out of the box. The first person to sign up becomes the admin. Everyone after that gets a "pending" account until the admin approves them.
+Open WebUI handles user management out of the box. The first person to sign up becomes the admin. Open WebUI then turns new signups off. If the admin turns them back on, each new signup gets a "pending" account until approved.
 
 ## User Roles
 
@@ -14,16 +14,18 @@ Open WebUI handles user management out of the box. The first person to sign up b
 
 Two approaches:
 
-1. **Open registration.** Leave signups open, approve each one manually. Good for families.
-2. **Admin-created accounts.** The admin creates accounts in Settings > Admin > Users. Better for offices.
+1. **Open registration.** Turn on **New Sign Ups** under **Settings > Authentication**, approve each account, then turn it off again. Good for families.
+2. **Admin-created accounts.** The admin creates accounts under **Settings > Users**. Better for offices.
 
 ## Groups and Model Permissions
 
 This is where SHOAL gets powerful for families and offices.
 
+Models start out private to the admin. A user sees an empty model list until a model is made public or shared with them or their group (**Settings > Models**, edit the model, **Access**).
+
 **The pattern:** Create user groups (e.g., "Adults," "Kids," "Attorneys," "Support Staff"), then assign model visibility per group.
 
-1. Go to **Admin Settings > Groups**
+1. Go to **Settings > Groups**
 2. Create a group (e.g., "Kids")
 3. Add the relevant users
 4. Set permissions: disable Tools Access, disable Web Search, restrict to specific models
@@ -60,7 +62,9 @@ The attorneys get the full model for contract review, case research, and documen
 
 ## Session Isolation
 
-Each user's chat history is private to their account. User A cannot see User B's conversations. The admin can see aggregate usage but not individual chat content (unless they access the database directly).
+Each user's chat history is private from other users. User A cannot see User B's conversations.
+
+The admin can. By default, Open WebUI lets an admin list and open any user's chats. Set `ENABLE_ADMIN_CHAT_ACCESS=false` on the server to turn that off. Anyone who controls the reef can still read the database. Tell your household or office which applies.
 
 ## What's Next
 
