@@ -22,6 +22,14 @@ Think of the home media-server pattern, applied to AI.
 
 **Start here:** this repository contains setup guides, reference builds, and research. Your application is Open WebUI running on your own reef. There is no public SHOAL chat service or hosted demo.
 
+## Research direction: Agentic Endpoint Orchestration
+
+One reef. Every screen. The next question is whether shared intelligence can coordinate authorized work across those screens, not just answer questions from them.
+
+[Agentic Endpoint Orchestration (December 28, 2026)](docs/agentic-endpoint-orchestration.md) explores model, agent and physical endpoint routing, including external KVM observation without additional target-side software. It is a research proposal with prior art, a conceptual architecture and an evaluation plan, not an implemented capability. The original shared-inference field guide remains the documented baseline.
+
+The related [Mac Studio Local AI Workbench](https://github.com/OKHP3/mac-studio-local-ai-workbench) and [Infusing a Soul](https://github.com/OKHP3/infusing-a-soul) supply the compute and persona architecture story.
+
 ## How it works
 
 ```text
