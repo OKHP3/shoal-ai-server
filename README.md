@@ -139,9 +139,11 @@ SHOAL belongs to the **OverKill Hill P³** ecosystem: Precision, Protocol, Promp
 
 | Project | Role |
 |---|---|
-| [Mac Studio Local AI Workbench](https://github.com/OKHP3/mac-studio-local-ai-workbench) | Compute infrastructure context |
-| [Infusing a Soul](https://github.com/OKHP3/infusing-a-soul) | AI persona architecture context |
-| **SHOAL** | The shared local-server pattern |
+| [Mac Studio Local AI Workbench](https://github.com/OKHP3/mac-studio-local-ai-workbench) | The pattern on one real machine, with its benchmarks and recovery record |
+| [Infusing a Soul](https://github.com/OKHP3/infusing-a-soul) | How an agent gets its voice and identity |
+| **SHOAL** | The pattern: shared local AI for a home or small office |
+
+A new idea about local AI, private inference, or agent harnesses starts here, as a folder.
 
 For source material, explore [research/](research/). For durable project context, see [context/](context/). Contributor tooling lives in [.agents/skills/](.agents/skills/), with selected publication mirrors in [skills/](skills/). The `article/drafts/` and `configs/example-configs/` directories remain staging areas.
 
