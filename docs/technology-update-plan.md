@@ -13,7 +13,7 @@ Each hosted run writes a dated summary and retains a JSON/Markdown artifact for 
 
 Pull requests run the checker's regression tests with read-only access. Canonical-branch monitoring additionally receives `issues: write`; it has no code-write, deployment, approval, or administration permission. Checkout credentials are not persisted. Only GitHub API requests receive the built-in workflow token; registry and vendor requests do not receive it.
 
-The same workflow runs all seven contributor skill test packages on Linux and Windows when skill files change. Their imported checks previously expected obsolete, unprefixed skill names and used absolute filesystem paths as ES-module URLs. The closeout repair compares names with their actual package directories, imports helpers using relative file URLs, and verifies frontmatter with CRLF line endings. It preserves the skill instructions, description limits, and behavioral assertions. These are contributor checks, not server or deployment tests.
+Until 2026-12-31 the same workflow also tested seven contributor skill packages that were copied into this repository. The copies were retired in favor of [OKHP3/skillz](https://github.com/OKHP3/skillz), which runs the tests for the current versions, so that job was removed with them.
 
 Run locally with an explicit approved report destination:
 
@@ -63,7 +63,7 @@ The owner/operator performs App activation and acceptance. These instructions ar
 | Release | Merge the reviewed documentation PR. Schedule the live change with its operator, install the exact accepted release through the supported updater, and repeat smoke tests. |
 | Verify / recover | Record installed versions after restart. If checks fail, restore the previous software and matching backup. Reverting a container alone may not reverse a database migration. |
 
-For Open WebUI's Python path, follow its package metadata. At this snapshot it supports 3.11 or 3.12, although Python 3.14.7 is language latest. For contributor helpers, prefer stable Python and Node LTS, run the affected skill's existing tests, and preserve imported skill provenance.
+For Open WebUI's Python path, follow its package metadata. At this snapshot it supports 3.11 or 3.12, although Python 3.14.7 is language latest. For the release checker, prefer stable Python and run its tests.
 
 Open WebUI was assessed from 0.10.2 to 0.14.3 on 2026-12-25; see the inventory. The remaining backlog is to establish stable contributor Python, and assess Node 24.21.0 LTS before npm 12.0.2. This plan does not upgrade the workstation or a remote host automatically.
 
@@ -77,7 +77,7 @@ Open WebUI was assessed from 0.10.2 to 0.14.3 on 2026-12-25; see the inventory. 
 | Markdown, JSON, JSON5, YAML, TOML, ECMAScript, HTML, and SVG/XML standards | Quarterly review and when a parser/runtime or publishing target changes | Existing content parses/renders correctly; distinguish draft standards from final releases |
 | PNG, JPEG, ICO, and vector brand assets | Review when replacing assets or changing browser/OS support | Dimensions, transparency, accessibility, and rendering verified; no automatic re-encoding on a format revision |
 | Models | Review selected-tag changes and new candidates | Digest, license, memory/latency and output evaluation recorded privately; no automatic family substitution |
-| Imported Agent Skills | Canonical source review through skill promotion process | Source revision, license, focused diff, tests, mirror parity where applicable |
+| Agent Skills | Maintained in [OKHP3/skillz](https://github.com/OKHP3/skillz); nothing to update here | Skill copies stay untracked in this repository |
 | Research-only products and absent frontend frameworks | No install/update action | Add a real manifest/pin, tests, and inventory row if adopted |
 | Hosted services | Vendor manages service version | Verify actual integration behavior; do not invent semver dependencies |
 
