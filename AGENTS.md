@@ -14,7 +14,7 @@
 
 **Confirmed:** This repository explains and stages a private, shared AI-server pattern for homes and small offices. The documented pattern is one local host, called the reef, running Ollama for inference and Open WebUI for browser-based multi-user access. Client devices, called fish, connect through a browser over the local network. Tailscale is the documented optional path for remote access.
 
-**Confirmed:** The checkout contains Markdown documentation, hardware reference builds, research, empty staging directories, and contributor Agent Skills. The skills include Python and JavaScript helpers, seven private package manifests, and skill-specific tests. There is no SHOAL server implementation, root application/package manifest, container definition, deployment script, or project-wide automated test suite.
+**Confirmed:** The checkout contains Markdown documentation, hardware reference builds, research, empty staging directories, and a standard-library Python release checker with its tests. Contributor Agent Skills come from `OKHP3/skillz` and are not tracked here. There is no SHOAL server implementation, root application/package manifest, container definition, deployment script, or project-wide automated test suite.
 
 **Inferred mission:** Make local AI practical for households and small offices by documenting the hardware, setup, multi-user, privacy, cost, and remote-access decisions needed to operate one shared box.
 
@@ -44,7 +44,7 @@ Out of scope for the current repository:
 - `README.md`: project overview, SHOAL vocabulary, reference builds, software stack, and document map.
 - `assets/brand/`: README/social illustration, project mark, favicons, and home-screen/pinned-tab icons. These are presentation assets, not an application or deployment.
 - `docs/branding.md`: asset provenance, publication status, and a future hosted-page metadata template. Repository assets do not activate GitHub social previews or website metadata by themselves.
-- `.agents/`: repository-local Agent Skills and prompts used to support project work.
+- `.agents/`: setup prompts used to support project work, plus the skills README described below.
 - `.github/`: GitHub maintenance configuration, a standard-library Python release checker, and a weekly release-watch workflow. It does not define a SHOAL runtime or deploy a website.
 - `.github/technology-versions.json`: upstream release review baselines consumed by Renovate, not installed versions or deployment targets.
 - `.replit`: contributor workspace modules (Python 3.12 and Node.js 24) and a maintenance-test Run command. It defines no web server, exposed port, or deployment.
@@ -52,10 +52,9 @@ Out of scope for the current repository:
 - `builds/`: budget, sweet-spot, and power reference hardware builds.
 - `research/`: dated research and source synthesis. Treat prices, model names, product behavior, and performance numbers as time-sensitive.
 - `context/`: durable project and conversation context extracts. These are provenance-bearing context artifacts, not server implementation.
-- `skills/`: publication mirrors for selected repository-local skills. The active source remains under `.agents/skills/`.
 - `article/drafts/`: content staging area. It is currently empty.
 - `configs/example-configs/`: reserved for sanitized examples. It is currently empty.
-- `.agents/skills/`: repository-local agent skills and their supporting references. These have their own skill-specific instructions.
+- `.agents/skills/`: a README that explains how to copy a skill in from `OKHP3/skillz`, the one skills source, for local use. Do not commit skill copies there. The earlier copies and the root `skills/` mirror were retired on 2026-12-31.
 - `CLAUDE.md`: compatibility pointer to this file.
 
 There are no nested project roots or nested agent guidance files in the current checkout.
@@ -81,11 +80,11 @@ The documented external stack is:
 - macOS, Linux, or Windows with WSL2 as possible reef environments.
 - Tailscale as the documented remote-access option.
 
-There is no server runtime, framework, dependency lockfile, or supported deployment target defined by this repository. Contributor skills use Python standard-library helpers and Node.js scripts/tests. Their nested manifests declare no external packages or shared engine pin. See `docs/technology-inventory.md` for dated evidence and `docs/technology-update-plan.md` for maintenance and activation checks.
+There is no server runtime, framework, dependency lockfile, or supported deployment target defined by this repository. The release checker uses the Python standard library only. See `docs/technology-inventory.md` for dated evidence and `docs/technology-update-plan.md` for maintenance and activation checks.
 
 ## Validation and working commands
 
-There is no project-wide application build, test, lint, or deployment command. Individual skills provide their own helpers and tests. Run maintenance regression checks with `python -B -m unittest discover -s .github/scripts/tests -v`. Run `.github/scripts/technology_watch.py` with an explicit approved `--output-dir` to refresh the upstream report. The weekly workflow runs those checks and monitors 15 ledger entries, both Open WebUI example pins, and its two action pins. It reports review candidates and source failures without upgrading software or changing version pins. A hosted run proves its own trigger; a future scheduled execution must be observed separately. Validate Renovate changes with its configuration validator and inspect extraction of both Open WebUI pins and all release-ledger entries. A local check does not prove the hosted App is active. Before changing documentation:
+There is no project-wide application build, test, lint, or deployment command. Skill tests run in `OKHP3/skillz`. Run maintenance regression checks with `python -B -m unittest discover -s .github/scripts/tests -v`. Run `.github/scripts/technology_watch.py` with an explicit approved `--output-dir` to refresh the upstream report. The weekly workflow runs those checks and monitors 15 ledger entries, both Open WebUI example pins, and its two action pins. It reports review candidates and source failures without upgrading software or changing version pins. A hosted run proves its own trigger; a future scheduled execution must be observed separately. Validate Renovate changes with its configuration validator and inspect extraction of both Open WebUI pins and all release-ledger entries. A local check does not prove the hosted App is active. Before changing documentation:
 
 - Confirm referenced local paths exist.
 - Check Markdown links and code blocks manually.
@@ -121,7 +120,7 @@ Do not claim that an Ollama or Open WebUI command was executed unless it was act
 
 ## Known gaps and open questions
 
-- The repository has no implemented server runtime or project-wide automated validation; skill-specific tests are separate contributor tooling.
+- The repository has no implemented server runtime or project-wide automated validation. The only tests here cover the release checker.
 - Renovate configuration covers Open WebUI pins and upstream review baselines. Hosted App activation and successful scheduled execution must be verified separately. The native release-watch workflow provides independent detection; it does not automate acceptance or live installation.
 - The supported production deployment model is undefined.
 - Exact upstream versions, model recommendations, hardware prices, and performance figures require periodic refresh.

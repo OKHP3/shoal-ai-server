@@ -106,9 +106,9 @@ Version-specific setup commands and product behavior need checking against curre
 
 ## Project status
 
-**Available here:** documentation, hardware reference builds, dated research, and contributor Agent Skills.
+**Available here:** documentation, hardware reference builds, and dated research.
 
-**Not shipped here:** a SHOAL server implementation, deployment automation, a hosted application, or a project-wide test suite. Contributor skills have separate helpers and tests.
+**Not shipped here:** a SHOAL server implementation, deployment automation, a hosted application, or a project-wide test suite. Contributor skills live in [OKHP3/skillz](https://github.com/OKHP3/skillz) with their own helpers and tests.
 
 The [program-status tracker](docs/program-status.md) records earlier operational observations. Read its date before treating those observations as current. Live reef readiness is tracked separately from this reference documentation.
 
@@ -145,7 +145,7 @@ SHOAL belongs to the **OverKill Hill P³** ecosystem: Precision, Protocol, Promp
 
 A new idea about local AI, private inference, or agent harnesses starts here, as a folder.
 
-For source material, explore [research/](research/). For durable project context, see [context/](context/). Contributor tooling lives in [.agents/skills/](.agents/skills/), with selected publication mirrors in [skills/](skills/). The `article/drafts/` and `configs/example-configs/` directories remain staging areas.
+For source material, explore [research/](research/). For durable project context, see [context/](context/). Contributor skills come from [OKHP3/skillz](https://github.com/OKHP3/skillz); see [how to use one here](.agents/skills/README.md). The `article/drafts/` and `configs/example-configs/` directories remain staging areas.
 
 Start contributions with [AGENTS.md](AGENTS.md). Keep examples portable, sources dated, and private machine details out of the repository.
 
