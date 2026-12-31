@@ -1,6 +1,6 @@
 # Agentic Endpoint Orchestration
 
-**Research concept | December 28, 2026 | Revision 0.2, December 30, 2026**
+**Research concept | December 28, 2026 | Revision 0.3, December 30, 2026**
 
 *Jamie Hill · OverKill Hill P³*
 
@@ -8,9 +8,11 @@ SHOAL started with one local machine serving AI models to every screen. What if 
 
 This proposal starts with permission. The owner of each device decides whether it takes part, what may be seen and whether anything may be controlled. Within those limits, it explores a local-first control plane that routes tasks to independent endpoints, observes their progress, and returns meaningful exceptions to a human operator. It builds on the documented [SHOAL architecture](naming-and-content-plan.md), [Mac Studio Local AI Workbench](https://github.com/OKHP3/mac-studio-local-ai-workbench) and [Infusing a Soul](https://github.com/OKHP3/infusing-a-soul).
 
-**Status:** This is a dated architecture and research proposal, not a shipped feature, operating service, product launch, security certification, or claim of invention of hardware KVM. No integrated AEO prototype, real device compatibility test, benchmark, or managed deployment has been completed as part of this research.
+**Status:** This is a dated architecture and research proposal, not a shipped feature, operating service, product launch, security certification, or claim of invention of hardware KVM. No integrated AEO prototype, real device compatibility test, or managed deployment has been completed as part of this research. One early test has been run, using made-up screens and a simple rule-based observer, and [the observer failed it](#first-result-the-synthetic-observer-failed-december-30-2026).
 
-**What changed in revision 0.2:** Revision 0.1 put authorization after the prior art and the architecture. This revision moves it to the front, treats "no added software" as a compatibility property beneath it, and adds a permission check to the architecture. It also adds kvm-eye, Herdr and Comet Q to the prior art, narrows the claimed gap to match, and corrects product details against current documentation. [Revision 0.1](https://github.com/OKHP3/shoal-ai-server/blob/78d62022cd0e8768f535e44821cedeea30d204e1/docs/agentic-endpoint-orchestration.md) stays in the repository history.
+**What changed in revision 0.3:** This revision adds the result of that first test and keeps hardware on hold because of it.
+
+**What changed in revision 0.2:** Revision 0.1 put authorization after the prior art and the architecture. Revision 0.2 moved it to the front, treated "no added software" as a compatibility property beneath it, and added a permission check to the architecture. It also added kvm-eye, Herdr and Comet Q to the prior art, narrowed the claimed gap to match, and corrected product details against current documentation. [Revision 0.1](https://github.com/OKHP3/shoal-ai-server/blob/78d62022cd0e8768f535e44821cedeea30d204e1/docs/agentic-endpoint-orchestration.md) stays in the repository history.
 
 ## Permission comes first
 
@@ -187,7 +189,7 @@ Hermes is a promising first conversation for the research because its recently a
 | Skydive | Fast interactive desktop computer use | Target runtime and permissions are needed for its documented native path |
 | OpenClaw | Gateway, sessions, channels, agents, paired nodes, plugins | Native nodes normally require corresponding software; a hardware observation adapter could complement them |
 | Hermes Agent | Persistent learning, skills, multiple execution backends, SSH machines, plugin SDK | Existing SSH path is not the same as an independent hardware connection |
-| AEO, proposed | Task-centered coordination of authorized physical endpoints and agents | No integrated implementation or measured benefit yet |
+| AEO, proposed | Task-centered coordination of authorized physical endpoints and agents | No integrated implementation or measured benefit yet; a first synthetic observer failed its test |
 
 The conclusion is neither "this has never been done" nor "nothing is left to do." The component technologies have arrived. Watching several authorized machines from one console has arrived with them, and so has a list of which terminal agents need an answer. What remains to investigate is whether bringing task ownership, completion evidence and exception routing to work seen only on a screen gives a meaningfully better operator experience while each device stays inside its owner's permission. A proof that changes human workload, rather than another demonstration that an AI can click, is the strongest evidence for that claim.
 
@@ -321,25 +323,46 @@ The most useful output from the initial prototype may not be a dashboard at all.
 | E. Delegation | Investigate approved coordination with a native agent or existing tool | A bounded handoff with verified task receipt and outcome | Sensitive context must cross an unapproved boundary |
 | F. Release decision | Review actual risk, interoperability, usefulness, support burden | Owner chooses public design only, prototype, external contribution or no further build | No credible incremental value or unresolved security/ownership issues |
 
+Stage B has been run once and met its stop condition, as described below. Stages C to F have not started.
+
 This is a staged evidence plan, not a delivery promise. The chronological order reduces the chance that expensive hardware or major engineering work is undertaken before testing the central hypothesis. Stage A can be accomplished through research and a well-structured written proposal. Stage B can be run independently of buying anything or installing software on a real target. Later stages require separately approved access and a verified environment, and this document doesn't grant either.
 
 For the first test a human reviewer should be able to reproduce how the baseline and candidate states were assigned, identify why an exception surfaced, and verify that no actual task was declared complete on the basis of ambiguous evidence. A failed check is useful information if it leads to a revised hypothesis and more accurate behavior. A repeated failed approach is not progress. Document the initial conditions, test evidence, errors and alternative methods. When the result is not strong enough, leave the hypothesis unresolved instead of moving to a more exciting but less relevant prototype.
+
+### First result: the synthetic observer failed (December 30, 2026)
+
+The first Stage B test asked whether an observer could look at pictures of a screen, compare them with a task record, and say whether the task was running, finished, stuck or waiting on a person. The observer combined text recognition with fixed rules and used no AI model. Every screen was made up. No real computer, capture device or person took part.
+
+The labels, measures and stop condition were written down first, and the observer was locked before it saw the 28 held-back screen sequences. Each sequence was divided into stretches of at least a minute with one right label. A visible problem was a failure, a question for a person or a lost picture that showed on the screen.
+
+| Measure | Result |
+| --- | --- |
+| Stretches labeled correctly | 74 of 99 |
+| Sequences in which it called unfinished work done | 5 of 28 |
+| Visible problems it raised as needing a person now | 14 of 21 |
+| "Needs a person now" alerts that were false | 11 of 27 |
+
+The plan set three stop conditions, and any one was enough. Two were met outright: the observer called unfinished work done, and it raised fewer than 80% of the visible problems. The third relied on a simulated person, so it isn't reported here. An exact rerun gave the same counts. Most of the mistakes were about ownership, not eyesight: 15 of the 25 wrong stretches credited the task with text that belonged to something else, such as an agent's plan or another job.
+
+This is one simple observer failing, not proof that the idea can't work. It does keep hardware on hold, because a better picture won't help an observer that can't tell whose text it's reading. The next version has to tie each line on the screen to the window and the job it belongs to, and it has to pass on screens it has never seen before Stage C begins.
+
+The test has limits of its own. It's a small set of sequences written to be hard, so the counts aren't rates to expect in ordinary use. AI sessions wrote both the observer and the screens, and they may share blind spots. Nobody's time was measured, so this result says nothing about how much attention a working version would save. The screens, code and detailed results are not in this repository.
 
 ### Alternatives and recommendation
 
 There are four plausible approaches. Building a new general-purpose agent framework would offer control but duplicate mature systems and increase maintenance. Building custom hardware could improve physical experience later, but the prior-art review establishes that much of the transport problem already has solutions. Extending a candidate agent through available adapter or plugin interfaces focuses work on gaps that matter. A pure conceptual brief and passive mockup deliver the communication and community-dialogue benefits with the least engineering commitment.
 
-The recommendation is the latter two, in sequence. This published design thesis is the first step. The next is to evaluate existing open-source abstractions and the feasibility of a small observer. Select Hermes as the first upstream conversation because of the recent machine-support and plugin developments, not because it has been proven to outperform OpenClaw for this use case. Maintain model and agent agnosticism at the architectural level. If later research finds that kvm-eye, Herdr or another existing fleet or KVM project already solves the operator problem, report that result and redirect the project toward evidence, interoperability or contribution instead of reinventing it.
+The recommendation is the latter two, in sequence. This published design thesis is the first step. The first small observer failed its synthetic test, so the next step is a better one, tested on new made-up screens, while the existing open-source abstractions are evaluated. Select Hermes as the first upstream conversation because of the recent machine-support and plugin developments, not because it has been proven to outperform OpenClaw for this use case. Maintain model and agent agnosticism at the architectural level. If later research finds that kvm-eye, Herdr or another existing fleet or KVM project already solves the operator problem, report that result and redirect the project toward evidence, interoperability or contribution instead of reinventing it.
 
 ## Open research questions
 
 - What is the smallest permission record that an owner can read, an endpoint can enforce and either side can withdraw?
 - kvm-eye already combines several independently observable machines with roles and an input stop. Does it, or any other integration, also provide explicit task ownership and a useful exception queue?
-- What is the simplest synthetic experiment capable of distinguishing real state transitions from stale imagery and ambiguous completion claims?
+- How can an observer tell which window, job or task a line of on-screen text belongs to? The first synthetic test failed mainly on this.
 - Which documented plugin or connector interfaces in Hermes and OpenClaw lend themselves to a scoped, optional observation adapter?
 - Which metrics demonstrate saved operator attention rather than mere acceleration of individual UI actions?
 - How should policy and task evidence remain distinct across execution environments?
 
-Sources were first reviewed December 28, 2026, and reopened for this revision on December 30. Reopen changing product documentation before relying on it. No independent hardware test or comprehensive novelty search has been performed.
+Sources were first reviewed December 28, 2026, and reopened for this revision on December 30. Reopen changing product documentation before relying on it. No hardware test or comprehensive novelty search has been performed.
 
 SHOAL began by bringing intelligence to every screen. This research asks whether that intelligence can coordinate authorized work across screens, and return human attention to the decisions that matter.
