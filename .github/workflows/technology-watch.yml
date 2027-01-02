@@ -3,11 +3,13 @@ name: Technology release watch
 on:
   pull_request:
     paths:
+      - '.gitattributes'
       - '.github/**'
       - 'docs/reef-setup.md'
   push:
     branches: [main]
     paths:
+      - '.gitattributes'
       - '.github/**'
       - 'docs/reef-setup.md'
   schedule:
